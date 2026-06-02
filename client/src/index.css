@@ -718,3 +718,98 @@ input::placeholder, textarea::placeholder { color: var(--text3); }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════
+   Responsive — phones & tablets
+   The app is inline-style heavy; inline declarations beat selectors on
+   specificity, so structural overrides below use !important inside the
+   media queries. All responsive behaviour is centralised here, except
+   Step 1's split→stack and the crop modal sizing, which are driven by
+   the useIsMobile() hook in their components.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Guard against accidental horizontal scrolling */
+html, body { overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; }
+
+/* Reusable responsive product-card grid (Steps 4 & 5) */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+/* ── Tablet & below: stack the heavy split layouts ──────────────── */
+@media (max-width: 768px) {
+  /* Header — brand + controls on row 1, stepper full width on row 2 */
+  .app-header {
+    height: auto !important;
+    padding: 10px 14px !important;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .app-actions { min-width: 0 !important; }
+  .app-spacer { display: none !important; }
+  .app-header .stepper { order: 1; flex: 1 0 100%; width: 100%; }
+  .app-header .step-conn { flex: 1; width: auto; margin-top: 11px; }
+  .app-header .step-item { padding: 0 2px; }
+  .app-header .step-label { display: none; }
+
+  /* Section heads packing a title + actions in one row → stack them */
+  .s2-poolhead,
+  .s5-head,
+  .s6-current-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  .s2-poolactions { flex-wrap: wrap; }
+  .s5-head-actions { width: 100%; justify-content: space-between; }
+
+  /* Product board cards become full width */
+  .product-card { min-width: 100% !important; max-width: 100% !important; }
+  .add-product-btn { width: 100% !important; }
+}
+
+/* ── Phones: tighten spacing, single columns, stacked controls ──── */
+@media (max-width: 600px) {
+  /* 16px inputs stop iOS from auto-zooming on focus */
+  input[type="text"], input[type="password"], input[type="number"],
+  input[type="email"], textarea, select { font-size: 16px; }
+
+  /* Trim the generous desktop gutters where they cost real estate */
+  .s2-pool { padding: 12px 14px !important; }
+  .s2-canvas { padding: 16px 14px !important; }
+  .s3-head { padding: 16px 14px 0 !important; }
+  .s3-list { padding: 0 14px !important; }
+  .s4-head, .s5-head, .s6-head { padding: 16px 14px !important; }
+  .s4-body, .s5-body { padding: 16px 14px !important; }
+  .s6-content { padding: 14px !important; }
+
+  /* Single-column card grids */
+  .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+  .collection-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+
+  /* Footers → note on its own line, full-width stacked actions */
+  .step-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px 14px !important;
+    gap: 8px;
+  }
+  .footer-note { order: -1; font-size: 11px; }
+  .footer-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .footer-actions .btn,
+  .step-footer > .btn { width: 100%; justify-content: center; }
+
+  /* Stacked section-head buttons go full width */
+  .s5-head-actions .btn { flex: 1; justify-content: center; }
+  .s6-current-head .btn { width: 100%; justify-content: center; }
+
+  /* Brand wordmark a touch smaller */
+  .app-brand .font-syne { font-size: 20px !important; }
+
+  /* Crop modal padding + wrapping ratio chips */
+  .crop-modal { padding: 16px !important; }
+  .crop-ratios { flex-wrap: wrap; }
+}

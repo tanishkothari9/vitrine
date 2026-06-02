@@ -307,7 +307,7 @@ export default function Step5_Generate() {
   return (
     <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{
+      <div className="s5-head" style={{
         padding: '20px 24px 16px',
         borderBottom: '1px solid var(--border)',
         display: 'flex',
@@ -323,7 +323,7 @@ export default function Step5_Generate() {
             Review and edit generated titles, descriptions, SEO, and Google Shopping fields for each product.
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 s5-head-actions">
           {doneCount > 0 && (
             <span style={{ fontSize: 12, color: 'var(--text2)' }}>
               {doneCount}/{productGroups.length} generated
@@ -356,7 +356,7 @@ export default function Step5_Generate() {
       )}
 
       {/* Cards */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '16px 24px' }}>
+      <div className="s5-body" style={{ flex: 1, overflowY: 'auto', padding: '16px 24px' }}>
         {productGroups.length === 0 ? (
           <div className="empty-state">
             <Sparkles size={32} color="var(--text3)" />
@@ -364,7 +364,7 @@ export default function Step5_Generate() {
             <p>Go back and add product images first.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: 14 }}>
+          <div className="cards-grid">
             {productGroups.map(group => (
               <GeneratedCard
                 key={group.id}
@@ -379,7 +379,7 @@ export default function Step5_Generate() {
       </div>
 
       {/* Footer */}
-      <div style={{
+      <div className="step-footer" style={{
         padding: '16px 24px',
         borderTop: '1px solid var(--border)',
         background: 'var(--bg2)',
@@ -388,12 +388,12 @@ export default function Step5_Generate() {
         justifyContent: 'space-between',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+        <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
           {allDone
             ? 'All products generated — review and edit above, then push to Shopify'
             : `${doneCount}/${productGroups.length} generated`}
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 footer-actions">
           <button className="btn btn-ghost" onClick={() => setCurrentStep(4)}>← Back</button>
           <button
             className="btn btn-accent"

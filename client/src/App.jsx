@@ -46,10 +46,10 @@ export default function App() {
   }, []);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
+    <div className="app-shell" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', overflow: 'hidden' }}>
       {booting && <Splash leaving={splashLeaving} />}
       {/* Header */}
-      <header style={{
+      <header className="app-header" style={{
         background: 'linear-gradient(180deg, var(--bg2), rgba(251,249,243,0.85))',
         borderBottom: '1px solid var(--border)',
         padding: '0 28px',
@@ -61,7 +61,7 @@ export default function App() {
         backdropFilter: 'blur(8px)',
         zIndex: 10,
       }}>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 app-brand">
           <img
             src="/logo.png"
             alt="Vitrine"
@@ -83,7 +83,7 @@ export default function App() {
         <Stepper steps={STEPS} current={currentStep} />
 
         {sandbox ? (
-          <div className="flex items-center gap-2" style={{ minWidth: 140, justifyContent: 'flex-end' }}>
+          <div className="flex items-center gap-2 app-actions" style={{ minWidth: 140, justifyContent: 'flex-end' }}>
             <span className="badge badge-accent" style={{ padding: '4px 9px', fontSize: 11 }}>
               <FlaskConical size={11} /> Sandbox
             </span>
@@ -92,7 +92,7 @@ export default function App() {
             </button>
           </div>
         ) : (
-          <div style={{ width: 140 }} /> /* spacer to balance header */
+          <div className="app-actions app-spacer" style={{ width: 140 }} /> /* spacer to balance header */
         )}
       </header>
 

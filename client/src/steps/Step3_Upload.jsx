@@ -114,7 +114,7 @@ export default function Step3_Upload() {
   return (
     <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{ padding: '24px 24px 0', flexShrink: 0 }}>
+      <div className="s3-head" style={{ padding: '24px 24px 0', flexShrink: 0 }}>
         <div className="font-syne" style={{ fontWeight: 800, fontSize: 20, marginBottom: 4 }}>
           Uploading to Shopify CDN
         </div>
@@ -153,7 +153,7 @@ export default function Step3_Upload() {
       </div>
 
       {/* Image list */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '0 24px' }}>
+      <div className="s3-list" style={{ flex: 1, overflowY: 'auto', padding: '0 24px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {imagesToUpload.map(img => (
             <div key={img.id} style={{
@@ -192,7 +192,7 @@ export default function Step3_Upload() {
       </div>
 
       {/* Footer */}
-      <div style={{
+      <div className="step-footer" style={{
         padding: '16px 24px',
         borderTop: '1px solid var(--border)',
         background: 'var(--bg2)',
@@ -201,7 +201,7 @@ export default function Step3_Upload() {
         justifyContent: 'space-between',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+        <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
           {running
             ? `Uploading… ${stats.done}/${stats.total}`
             : allDone
@@ -211,7 +211,7 @@ export default function Step3_Upload() {
                 : 'Ready to upload'
           }
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 footer-actions">
           <button className="btn btn-ghost" onClick={() => setCurrentStep(2)}>← Back</button>
           {stats.error > 0 && !running && (
             <button className="btn btn-ghost" onClick={startUpload}>

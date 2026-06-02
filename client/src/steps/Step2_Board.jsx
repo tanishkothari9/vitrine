@@ -6,6 +6,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { Plus, Trash2, X, Image as ImageIcon, ArrowRight, Crop } from 'lucide-react';
 import useStore from '../store/useStore.js';
+import { useIsMobile } from '../lib/useResponsive.js';
 
 // ── Crop utilities ────────────────────────────────────────────────────
 
@@ -50,9 +51,14 @@ function centerCrop(natW, natH, ratio) {
 
 // ── Crop modal ────────────────────────────────────────────────────────
 
-const DISPLAY = 380; // crop viewport width in px
-
 function CropModal({ image, onConfirm, onSkip, onApplyAll, remaining }) {
+  const isMobile = useIsMobile();
+  // Crop viewport width — shrink to fit narrow screens; the crop maths is
+  // all relative to DISPLAY, so a smaller value stays correct.
+  const DISPLAY = isMobile
+    ? Math.min((typeof window !== 'undefined' ? window.innerWidth : 360) - 72, 340)
+    : 380;
+
   const [ratio, setRatio] = useState(1);
   const [natSize, setNatSize] = useState(null);
   const [zoom, setZoom] = useState(1);
@@ -139,7 +145,7 @@ function CropModal({ image, onConfirm, onSkip, onApplyAll, remaining }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       backdropFilter: 'blur(4px)', animation: 'fade 0.2s ease both',
     }}>
-      <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 14, padding: 24, width: DISPLAY + 48, display: 'flex', flexDirection: 'column', gap: 16, boxShadow: 'var(--shadow-lg)', animation: 'pop 0.28s cubic-bezier(0.22,1,0.36,1) both' }}>
+      <div className="crop-modal" style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 14, padding: 24, width: DISPLAY + 48, maxWidth: 'calc(100vw - 16px)', display: 'flex', flexDirection: 'column', gap: 16, boxShadow: 'var(--shadow-lg)', animation: 'pop 0.28s cubic-bezier(0.22,1,0.36,1) both' }}>
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="font-syne" style={{ fontWeight: 700, fontSize: 16 }}>Crop Image</div>
@@ -147,7 +153,7 @@ function CropModal({ image, onConfirm, onSkip, onApplyAll, remaining }) {
         </div>
 
         {/* Ratio selector */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 crop-ratios">
           <span style={{ fontSize: 11, color: 'var(--text3)', fontFamily: 'DM Mono, monospace' }}>RATIO</span>
           {RATIOS.map(r => (
             <button
@@ -403,7 +409,7 @@ function ProductGroupCard({ group, imagePool }) {
   const primaryImg = imagePool.find(i => i.id === group.images[0]);
 
   return (
-    <div style={{
+    <div className="product-card" style={{
       background: 'var(--bg2)',
       border: '1px solid var(--border)',
       borderRadius: 12,
@@ -624,6 +630,7 @@ export default function Step2_Board() {
       >
         {/* Image pool */}
         <div
+          className="s2-pool"
           style={{
             background: 'var(--bg2)',
             borderBottom: '1px solid var(--border)',
@@ -634,14 +641,14 @@ export default function Step2_Board() {
           onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false); }}
           onDrop={handleDrop}
         >
-          <div className="flex items-center justify-between" style={{ marginBottom: 10 }}>
+          <div className="flex items-center justify-between s2-poolhead" style={{ marginBottom: 10 }}>
             <div>
               <div className="font-syne" style={{ fontWeight: 700, fontSize: 14 }}>Image Pool</div>
               <div style={{ fontSize: 11, color: 'var(--text2)', marginTop: 1 }}>
                 {imagePool.length} total · {poolImages.length} unassigned · drag to product cards below
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 s2-poolactions">
               {poolImages.length > 0 && productGroups.length > 0 && (
                 <button
                   className="btn btn-ghost btn-sm"
@@ -743,7 +750,7 @@ export default function Step2_Board() {
         </div>
 
         {/* Product groups canvas */}
-        <div style={{ flex: 1, overflow: 'auto', padding: '20px 24px' }}>
+        <div className="s2-canvas" style={{ flex: 1, overflow: 'auto', padding: '20px 24px' }}>
           {productGroups.length === 0 ? (
             <div className="empty-state">
               <div style={{ width: 48, height: 48, background: 'var(--bg3)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -762,6 +769,7 @@ export default function Step2_Board() {
               ))}
               <button
                 onClick={addProductGroup}
+                className="add-product-btn"
                 style={{
                   width: 300,
                   minHeight: 160,
@@ -821,7 +829,7 @@ export default function Step2_Board() {
       })()}
 
       {/* Footer */}
-      <div style={{
+      <div className="step-footer" style={{
         padding: '14px 24px',
         borderTop: '1px solid var(--border)',
         background: 'var(--bg2)',
@@ -830,11 +838,11 @@ export default function Step2_Board() {
         justifyContent: 'space-between',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+        <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
           {productGroups.length} product{productGroups.length !== 1 ? 's' : ''} ·{' '}
           {productGroups.reduce((s, g) => s + g.variants.length, 0)} variant group{productGroups.reduce((s, g) => s + g.variants.length, 0) !== 1 ? 's' : ''}
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 footer-actions">
           <button className="btn btn-ghost" onClick={() => setCurrentStep(1)}>← Back</button>
           <button className="btn btn-accent" disabled={!canContinue} onClick={() => setCurrentStep(3)}>
             Next — Upload to CDN →

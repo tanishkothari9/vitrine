@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, ChevronDown, ChevronUp, Store, Cpu, RefreshCw, ExternalLink, FlaskConical, ArrowRight } from 'lucide-react';
 import useStore from '../store/useStore.js';
+import { useIsMobile } from '../lib/useResponsive.js';
 import { fetchStoreInfo, fetchCollections, fetchSampleProducts, fetchPublications } from '../lib/shopify.js';
 import { extractNumericId } from '../lib/shopify.js';
 import { analyzeStoreContext, getActiveProvider, verifyAiKey } from '../lib/ai.js';
@@ -116,17 +117,20 @@ const activeProvider = getActiveProvider({
   });
 
   const canContinue = sandbox || (storeInfo && getActiveProvider(aiKeys));
+  const isMobile = useIsMobile();
 
   return (
-    <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}>
+    <div style={{ flex: 1, overflow: isMobile ? 'auto' : 'hidden', display: 'flex', flexDirection: isMobile ? 'column' : 'row' }}>
       {/* Left panel */}
       <div style={{
-        width: 420,
+        width: isMobile ? '100%' : 420,
         background: 'var(--bg2)',
-        borderRight: '1px solid var(--border)',
+        borderRight: isMobile ? 'none' : '1px solid var(--border)',
+        borderBottom: isMobile ? '1px solid var(--border)' : 'none',
+        flexShrink: 0,
         display: 'flex',
         flexDirection: 'column',
-        overflow: 'hidden',
+        overflow: isMobile ? 'visible' : 'hidden',
       }}>
         <div style={{ padding: '20px 20px 0', flexShrink: 0 }}>
           <div className="font-syne" style={{ fontWeight: 600, fontSize: 24, marginBottom: 6, letterSpacing: '-0.02em' }}>
@@ -137,7 +141,7 @@ const activeProvider = getActiveProvider({
           </div>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px' }} className="flex flex-col gap-3">
+        <div style={{ flex: isMobile ? 'none' : 1, overflowY: isMobile ? 'visible' : 'auto', padding: '20px' }} className="flex flex-col gap-3">
           {/* Sandbox CTA — hidden once already exploring the sandbox */}
           {!sandbox && (
             <>
@@ -290,7 +294,7 @@ const activeProvider = getActiveProvider({
       </div>
 
       {/* Right panel — collections */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: isMobile ? 'visible' : 'hidden' }}>
         <div style={{
           padding: '20px 24px',
           borderBottom: '1px solid var(--border)',
@@ -312,7 +316,7 @@ const activeProvider = getActiveProvider({
           )}
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 24px' }}>
+        <div style={{ flex: isMobile ? 'none' : 1, overflowY: isMobile ? 'visible' : 'auto', padding: '16px 24px' }}>
           {collections.length === 0 ? (
             <div className="empty-state">
               <Store size={32} color="var(--text3)" />
@@ -370,7 +374,7 @@ const activeProvider = getActiveProvider({
         </div>
 
         {/* Footer */}
-        <div style={{
+        <div className="step-footer" style={{
           padding: '16px 24px',
           borderTop: '1px solid var(--border)',
           display: 'flex',
@@ -378,8 +382,11 @@ const activeProvider = getActiveProvider({
           justifyContent: 'space-between',
           flexShrink: 0,
           background: 'var(--bg2)',
+          position: isMobile ? 'sticky' : 'static',
+          bottom: 0,
+          zIndex: 5,
         }}>
-          <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+          <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
             {sandbox
               ? `Sandbox · ${storeInfo?.name} · simulated AI & Shopify`
               : canContinue

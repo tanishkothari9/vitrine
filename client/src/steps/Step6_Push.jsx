@@ -427,7 +427,7 @@ export default function Step6_Push() {
   return (
     <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{
+      <div className="s6-head" style={{
         padding: '20px 24px 16px',
         borderBottom: '1px solid var(--border)',
         display: 'flex',
@@ -455,7 +455,7 @@ export default function Step6_Push() {
       </div>
 
       {/* Scrollable content */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="s6-content" style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 20 }}>
 
         {/* ── Committed batches ── */}
         {hasBatches && (
@@ -501,7 +501,7 @@ export default function Step6_Push() {
                 overflow: 'hidden',
               }}>
                 {/* Current batch header */}
-                <div style={{
+                <div className="s6-current-head" style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: 12,
@@ -591,7 +591,7 @@ export default function Step6_Push() {
       </div>
 
       {/* Footer */}
-      <div style={{
+      <div className="step-footer" style={{
         padding: '16px 24px',
         borderTop: '1px solid var(--border)',
         background: 'var(--bg2)',
@@ -600,7 +600,7 @@ export default function Step6_Push() {
         justifyContent: 'space-between',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+        <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
           {allPushed && allBatchesDone
             ? 'All products are live in your Shopify store'
             : `${generatedGroups.length} current · ${batches.length} queued batch${batches.length !== 1 ? 'es' : ''}`}

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const PORT = 8080;
+const PORT = 8081;
 const CLIENT_DIST = path.join(__dirname, 'client', 'dist');
 
 const MIME = {

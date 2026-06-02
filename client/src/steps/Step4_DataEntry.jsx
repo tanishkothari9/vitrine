@@ -188,7 +188,7 @@ export default function Step4_DataEntry() {
   return (
     <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
       {/* Header */}
-      <div style={{
+      <div className="s4-head" style={{
         padding: '20px 24px 16px',
         borderBottom: '1px solid var(--border)',
         flexShrink: 0,
@@ -202,12 +202,8 @@ export default function Step4_DataEntry() {
       </div>
 
       {/* Cards grid */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-          gap: 16,
-        }}>
+      <div className="s4-body" style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
+        <div className="cards-grid">
           {productGroups.map(group => (
             <ProductCard key={group.id} group={group} imagePool={imagePool} />
           ))}
@@ -215,7 +211,7 @@ export default function Step4_DataEntry() {
       </div>
 
       {/* Footer */}
-      <div style={{
+      <div className="step-footer" style={{
         padding: '16px 24px',
         borderTop: '1px solid var(--border)',
         background: 'var(--bg2)',
@@ -224,11 +220,11 @@ export default function Step4_DataEntry() {
         justifyContent: 'space-between',
         flexShrink: 0,
       }}>
-        <div style={{ fontSize: 12, color: 'var(--text2)' }}>
+        <div className="footer-note" style={{ fontSize: 12, color: 'var(--text2)' }}>
           {!allHavePrice && <span style={{ color: 'var(--warn)' }}>⚠ Price is required for all products</span>}
           {allHavePrice && `${productGroups.length} product${productGroups.length !== 1 ? 's' : ''} ready`}
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 footer-actions">
           <button className="btn btn-ghost" onClick={() => setCurrentStep(3)}>← Back</button>
           <button className="btn btn-accent" disabled={!allHavePrice} onClick={() => setCurrentStep(5)}>
             Next — Generate with AI →
