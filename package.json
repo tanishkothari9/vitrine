@@ -1,0 +1,13 @@
+{
+  "name": "vitrine-server",
+  "version": "3.0.0",
+  "description": "Vitrine — Shopify AI Bulk Product Uploader",
+  "scripts": {
+    "start": "node server.js",
+    "dev:server": "node server.js",
+    "dev:client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "dependencies": {}
+}

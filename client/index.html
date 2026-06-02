@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>Vitrine — Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { background: #f3efe6; margin: 0; }
+      #boot {
+        position: fixed; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #f3efe6;
+      }
+      #boot img {
+        width: 92px; height: 92px; border-radius: 22px;
+        border: 1px solid #ddd4c1;
+        box-shadow: 0 2px 4px rgba(58, 44, 28, 0.06);
+        animation: bootpulse 1.2s ease-in-out infinite;
+      }
+      @keyframes bootpulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50%      { transform: scale(1.04); opacity: 0.92; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot"><img src="/logo.png" alt="Vitrine" /></div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
